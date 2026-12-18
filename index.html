@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071b3d" />
+  <meta name="description" content="How to use AI? – Website tuyên truyền sử dụng AI hiệu quả và an toàn trong học tập dành cho học sinh THPT." />
+  <title>How to use AI? | Hỏi đúng – Hiểu sâu – Dùng an toàn</title>
+  <style>
+    :root {
+      --navy: #071b3d;
+      --navy-2: #0b2854;
+      --blue: #1769e8;
+      --blue-2: #2e83ff;
+      --cyan: #42d5e8;
+      --cyan-soft: #e7fbff;
+      --yellow: #ffd85a;
+      --ink: #10213d;
+      --muted: #64748b;
+      --paper: #f5f9ff;
+      --white: #ffffff;
+      --line: #e3ebf6;
+      --green: #16a77a;
+      --red: #eb5d68;
+      --shadow: 0 18px 55px rgba(20, 60, 120, .10);
+      --radius: 24px;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); font-size: .78rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; border-radius: 2px; background: var(--cyan); }
+    .section { padding: 96px 0; position: relative; }
+    .section-head { max-width: 720px; margin-bottom: 38px; }
+    .section-head h2 { margin: 13px 0 12px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; color: var(--navy); }
+    .section-head p { margin: 0; color: var(--muted); font-size: 1.04rem; max-width: 650px; }
+    .section-kicker { color: var(--blue); font-size: .79rem; letter-spacing: .15em; font-weight: 850; text-transform: uppercase; }
+    .btn { border: 0; border-radius: 14px; padding: 13px 19px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 800; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--yellow); color: var(--navy); box-shadow: 0 10px 25px rgba(255,216,90,.25); }
+    .btn-primary:hover { box-shadow: 0 14px 30px rgba(255,216,90,.35); }
+    .btn-secondary { background: rgba(255,255,255,.12); color: white; border: 1px solid rgba(255,255,255,.24); }
+    .btn-outline { color: var(--blue); border: 1px solid #c9dcf7; background: white; }
+    .btn-small { padding: 9px 13px; border-radius: 11px; font-size: .88rem; }
+    .icon { width: 23px; height: 23px; display: inline-block; flex: 0 0 auto; }
+
+    /* Navigation */
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); background: rgba(7,27,61,.94); border-bottom: 1px solid rgba(255,255,255,.1); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: white; text-decoration: none; font-weight: 950; letter-spacing: -.035em; white-space: nowrap; }
+    .brand-mark { width: 39px; height: 39px; border-radius: 13px; display: grid; place-items: center; background: linear-gradient(135deg, var(--cyan), #7aa7ff); color: var(--navy); box-shadow: 0 6px 20px rgba(66,213,232,.25); }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand small { display: block; color: #91b7e8; font-weight: 700; font-size: .61rem; letter-spacing: .14em; margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { text-decoration: none; color: #d7e6fb; font-size: .84rem; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover { color: var(--yellow); }
+    .nav-cta { color: var(--navy) !important; background: var(--yellow); padding: 10px 14px; border-radius: 11px; }
+    .menu-toggle { display: none; color: white; border: 1px solid rgba(255,255,255,.2); background: transparent; border-radius: 10px; width: 42px; height: 42px; font-size: 1.35rem; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; color: white; background: radial-gradient(circle at 80% 12%, rgba(46,131,255,.36), transparent 31%), radial-gradient(circle at 15% 90%, rgba(66,213,232,.13), transparent 34%), linear-gradient(125deg, #061735 0%, #0a2857 55%, #0a3b73 100%); padding: 83px 0 91px; }
+    .hero::before { content: ""; position: absolute; inset: 0; opacity: .22; background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px); background-size: 42px 42px; mask-image: linear-gradient(to bottom, black, transparent 88%); }
+    .hero::after { content: ""; position: absolute; width: 390px; height: 390px; border: 1px solid rgba(66,213,232,.17); border-radius: 50%; right: -140px; bottom: -250px; box-shadow: 0 0 0 40px rgba(66,213,232,.025), 0 0 0 80px rgba(66,213,232,.02); }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 55px; }
+    .hero-tag { display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px; border: 1px solid rgba(66,213,232,.27); border-radius: 99px; color: #a8f2ff; background: rgba(66,213,232,.08); font-size: .77rem; font-weight: 800; letter-spacing: .08em; }
+    .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 5px rgba(255,216,90,.12); }
+    .hero h1 { max-width: 690px; margin: 23px 0 17px; font-size: clamp(3.1rem, 6.2vw, 5.7rem); line-height: .98; letter-spacing: -.065em; }
+    .hero h1 span { display: block; color: var(--cyan); }
+    .hero-lead { max-width: 570px; margin: 0; color: #d2e2f7; font-size: 1.09rem; }
+    .hero-message { margin: 24px 0 25px; padding: 15px 17px; max-width: 560px; border-left: 3px solid var(--yellow); background: rgba(255,255,255,.075); border-radius: 0 14px 14px 0; color: #fff; font-weight: 750; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-meta { display: flex; align-items: center; gap: 9px; margin-top: 31px; color: #9ab8dc; font-size: .82rem; font-weight: 650; }
+    .hero-meta strong { color: white; }
+    .hero-art { position: relative; min-height: 425px; display: grid; place-items: center; }
+    .art-glow { position: absolute; width: 330px; height: 330px; border-radius: 50%; background: rgba(66,213,232,.13); filter: blur(38px); }
+    .hero-svg { position: relative; width: min(100%, 540px); filter: drop-shadow(0 25px 45px rgba(0,0,0,.22)); }
+    .float-chip { position: absolute; display: flex; align-items: center; gap: 9px; padding: 10px 13px; background: white; color: var(--navy); border-radius: 13px; box-shadow: 0 15px 35px rgba(0,0,0,.2); font-size: .78rem; font-weight: 850; animation: float 4.6s ease-in-out infinite; }
+    .float-chip span { font-size: 1.1rem; }
+    .float-a { top: 11%; left: -3%; }
+    .float-b { right: -2%; bottom: 17%; animation-delay: -2s; }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-11px) rotate(1deg); } }
+    .scroll-cue { position: absolute; z-index: 2; bottom: 20px; left: 50%; transform: translateX(-50%); color: #8eb2dc; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+
+    .marquee { background: var(--yellow); color: var(--navy); overflow: hidden; white-space: nowrap; font-size: .8rem; font-weight: 900; letter-spacing: .1em; }
+    .marquee-inner { display: inline-flex; gap: 26px; align-items: center; padding: 12px 0; min-width: 100%; justify-content: space-around; }
+    .marquee b { color: var(--blue); }
+
+    /* Reality / stats */
+    .reality { background: var(--paper); }
+    .reality-layout { display: grid; grid-template-columns: .77fr 1.23fr; gap: 36px; align-items: start; }
+    .reality-copy { padding: 29px; border-radius: var(--radius); background: var(--navy); color: white; position: sticky; top: 100px; overflow: hidden; }
+    .reality-copy::after { content: "?"; position: absolute; right: 0; bottom: -75px; font-size: 17rem; line-height: 1; color: rgba(255,255,255,.045); font-weight: 950; }
+    .reality-copy h3 { margin: 12px 0; font-size: 1.75rem; line-height: 1.15; position: relative; z-index: 1; }
+    .reality-copy p { color: #b8cce5; margin: 0; position: relative; z-index: 1; }
+    .reality-list { position: relative; z-index: 1; margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .reality-list li { display: flex; gap: 10px; color: #e1edfc; font-size: .91rem; }
+    .reality-list span { color: var(--yellow); font-weight: 950; }
+    .stats-area { min-width: 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .stat-card { min-height: 190px; padding: 22px; background: white; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 9px 28px rgba(20,60,120,.045); position: relative; overflow: hidden; }
+    .stat-card::after { content: ""; position: absolute; width: 115px; height: 115px; border-radius: 50%; right: -43px; top: -48px; background: var(--cyan-soft); }
+    .stat-number { color: var(--blue); font-size: clamp(2.35rem, 4.4vw, 3.35rem); letter-spacing: -.06em; line-height: 1; font-weight: 950; position: relative; z-index: 1; }
+    .stat-card h4 { margin: 13px 0 5px; font-size: .94rem; line-height: 1.3; position: relative; z-index: 1; }
+    .stat-card p { color: var(--muted); font-size: .77rem; margin: 0; position: relative; z-index: 1; }
+    .source-mini { display: inline-block; margin-top: 10px; color: var(--blue); font-size: .73rem; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; position: relative; z-index: 1; }
+    .stat-wide { grid-column: 1 / -1; min-height: 130px; display: grid; grid-template-columns: auto 1fr; gap: 19px; align-items: center; background: linear-gradient(105deg, #e8f5ff, #fff); }
+    .stat-wide .stat-number { font-size: 2.4rem; }
+    .source-warning { padding: 12px 14px; margin-top: 15px; background: #fff8df; border: 1px solid #f7e7a9; border-radius: 13px; color: #6f5710; font-size: .78rem; }
+
+    /* Comic */
+    .comic-section { background: white; }
+    .comic-intro { display: flex; align-items: end; justify-content: space-between; gap: 25px; }
+    .comic-intro .section-head { margin-bottom: 32px; }
+    .comic-board { padding: 24px; border-radius: 28px; background: #edf4ff; border: 1px solid #dbe8fb; position: relative; }
+    .comic-topline { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 18px; }
+    .comic-topline strong { color: var(--navy); }
+    .comic-progress { height: 7px; background: #d8e5f7; border-radius: 10px; overflow: hidden; flex: 1; max-width: 240px; }
+    .comic-progress span { display: block; height: 100%; width: 16.66%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: inherit; transition: width .3s; }
+    .comic-stage { display: grid; grid-template-columns: .92fr 1.08fr; gap: 24px; align-items: center; min-height: 340px; }
+    .comic-scene-art { min-height: 285px; display: grid; place-items: center; border-radius: 22px; background: linear-gradient(145deg, #dff7ff, #dce8ff); overflow: hidden; position: relative; }
+    .comic-scene-art svg { width: min(100%, 360px); }
+    .scene-bubble { position: absolute; top: 17px; left: 17px; padding: 7px 11px; border-radius: 8px 8px 8px 2px; background: white; color: var(--navy); box-shadow: 0 6px 17px rgba(10,40,85,.1); font-size: .77rem; font-weight: 800; }
+    .comic-copy .scene-label { color: var(--blue); font-size: .75rem; font-weight: 950; letter-spacing: .13em; text-transform: uppercase; }
+    .comic-copy h3 { margin: 7px 0 9px; color: var(--navy); font-size: 1.8rem; line-height: 1.15; letter-spacing: -.035em; }
+    .comic-copy p { color: #50647e; margin: 0 0 15px; }
+    .dialogue { background: white; padding: 14px 16px; border-left: 3px solid var(--cyan); border-radius: 0 13px 13px 0; color: var(--navy); font-weight: 750; font-size: .94rem; }
+    .comic-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 21px; }
+    .comic-dots { display: flex; gap: 7px; }
+    .comic-dot { width: 9px; height: 9px; padding: 0; border: 0; background: #b6c9e2; border-radius: 50%; }
+    .comic-dot.active { width: 27px; border-radius: 9px; background: var(--blue); }
+    .comic-choice { margin-top: 17px; padding: 17px; background: #fff; border: 1px dashed #b7cbed; border-radius: 16px; display: none; }
+    .comic-choice.show { display: block; animation: fadeUp .3s ease; }
+    .comic-choice h4 { margin: 0 0 10px; color: var(--navy); }
+    .choice-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .choice-btn { background: #f1f6ff; border: 1px solid #dce8f7; color: #24446d; border-radius: 11px; padding: 9px 12px; font-size: .84rem; font-weight: 750; }
+    .choice-btn:hover { border-color: var(--blue); }
+    .choice-feedback { margin-top: 10px; font-size: .87rem; color: var(--green); font-weight: 800; min-height: 1.4em; }
+
+    /* compare */
+    .compare-section { background: linear-gradient(180deg, #f4f9ff 0%, #edf6ff 100%); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .compare-card { padding: 27px; border-radius: 23px; background: white; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .compare-card.good { border-top: 5px solid var(--green); }
+    .compare-card.bad { border-top: 5px solid var(--red); }
+    .compare-title { display: flex; align-items: center; gap: 12px; margin-bottom: 19px; }
+    .compare-icon { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 13px; font-size: 1.4rem; }
+    .good .compare-icon { background: #e1fbf1; }
+    .bad .compare-icon { background: #ffeaec; }
+    .compare-title h3 { margin: 0; font-size: 1.35rem; color: var(--navy); }
+    .compare-items { display: grid; gap: 13px; }
+    .compare-item { display: flex; align-items: flex-start; gap: 11px; color: #53657d; font-size: .93rem; }
+    .compare-item b { color: var(--ink); }
+    .compare-item i { font-style: normal; font-weight: 950; font-size: 1rem; }
+    .good .compare-item i { color: var(--green); }
+    .bad .compare-item i { color: var(--red); }
+    .compare-note { margin-top: 20px; padding: 16px 19px; border-radius: 15px; background: var(--navy); color: #dceaff; text-align: center; font-weight: 750; }
+    .compare-note strong { color: var(--yellow); }
+
+    /* 4 right */
+    .four-section { background: white; }
+    .four-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .four-card { border: 1px solid var(--line); border-radius: 21px; padding: 21px; background: #fff; box-shadow: 0 9px 26px rgba(20,60,120,.045); transition: transform .22s ease, box-shadow .22s ease; }
+    .four-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .four-number { font-size: .72rem; letter-spacing: .14em; color: var(--blue); font-weight: 950; }
+    .four-icon { width: 53px; height: 53px; border-radius: 16px; display: grid; place-items: center; margin: 16px 0; background: #e8f5ff; font-size: 1.65rem; }
+    .four-card:nth-child(2) .four-icon { background: #e5fbff; }
+    .four-card:nth-child(3) .four-icon { background: #fff6d9; }
+    .four-card:nth-child(4) .four-icon { background: #e7f9f0; }
+    .four-card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.15rem; }
+    .four-card p { margin: 0 0 17px; color: var(--muted); font-size: .87rem; }
+    .text-btn { color: var(--blue); padding: 0; background: none; border: 0; font-weight: 850; font-size: .86rem; }
+    .four-detail { display: none; margin-top: 13px; padding: 12px; border-radius: 12px; background: #f1f7ff; color: #405975; font-size: .82rem; }
+    .four-card.open .four-detail { display: block; animation: fadeUp .25s ease; }
+    .four-card.open .text-btn::after { content: " ↑"; }
+    .four-card:not(.open) .text-btn::after { content: " ↓"; }
+    .four-example { margin-top: 22px; padding: 23px; border-radius: 19px; background: linear-gradient(110deg, #071b3d, #104d8b); color: white; display: grid; grid-template-columns: .35fr 1fr; gap: 17px; align-items: center; }
+    .four-example strong { color: var(--yellow); font-size: 1.07rem; }
+    .four-example p { color: #d2e3f8; margin: 0; }
+
+    /* prompt lab */
+    .prompt-section { background: var(--navy); color: white; overflow: hidden; }
+    .prompt-section::before { content: "</>"; position: absolute; right: -20px; top: 10px; font-size: 17rem; line-height: 1; font-weight: 950; color: rgba(255,255,255,.035); }
+    .prompt-section .section-head h2 { color: white; }
+    .prompt-section .section-head p { color: #b9cce6; }
+    .prompt-section .eyebrow { color: var(--cyan); }
+    .prompt-layout { position: relative; z-index: 1; display: grid; grid-template-columns: .8fr 1.2fr; gap: 27px; align-items: start; }
+    .prompt-formula { display: grid; gap: 12px; }
+    .formula-row { display: flex; gap: 14px; align-items: center; padding: 14px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 15px; }
+    .formula-symbol { width: 39px; height: 39px; border-radius: 12px; display: grid; place-items: center; background: rgba(66,213,232,.15); color: var(--cyan); font-weight: 950; }
+    .formula-row b { display: block; color: white; }
+    .formula-row small { color: #a9c2e1; }
+    .prompt-panel { padding: 25px; border-radius: 22px; background: white; color: var(--ink); box-shadow: 0 22px 55px rgba(0,0,0,.22); }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 18px; }
+    .panel-heading h3 { margin: 0; color: var(--navy); }
+    .live-pill { color: #087e65; background: #ddf8ef; border-radius: 99px; padding: 5px 9px; font-size: .68rem; font-weight: 950; letter-spacing: .08em; }
+    .field { display: grid; gap: 6px; margin-bottom: 13px; }
+    .field label { color: #41536d; font-size: .81rem; font-weight: 850; }
+    .field input, .field textarea, .field select { width: 100%; border: 1px solid #d9e4f2; border-radius: 11px; padding: 11px 12px; color: var(--ink); background: #f9fbff; outline: none; transition: border .2s, box-shadow .2s; }
+    .field textarea { min-height: 74px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,105,232,.1); }
+    .prompt-output { white-space: pre-wrap; min-height: 92px; padding: 14px; margin: 15px 0 12px; border-radius: 13px; background: #edf5ff; color: #24446d; font-size: .88rem; border: 1px dashed #bed3ef; }
+    .prompt-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+    .prompt-hint { margin: 12px 0 0; color: #73839a; font-size: .74rem; }
+
+    /* privacy */
+    .privacy-section { background: #f4f9ff; }
+    .privacy-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 33px; align-items: center; }
+    .privacy-visual { min-height: 360px; display: grid; place-items: center; border-radius: 27px; background: linear-gradient(145deg, #dffaff, #dfeaff); position: relative; overflow: hidden; }
+    .privacy-visual::before, .privacy-visual::after { content: ""; position: absolute; border: 1px solid rgba(23,105,232,.16); border-radius: 50%; width: 260px; height: 260px; }
+    .privacy-visual::after { width: 340px; height: 340px; }
+    .privacy-visual svg { width: 260px; position: relative; z-index: 1; }
+    .privacy-copy h3 { color: var(--navy); font-size: 1.55rem; margin: 0 0 9px; }
+    .privacy-copy > p { color: var(--muted); margin: 0 0 19px; }
+    .privacy-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .privacy-item { display: flex; align-items: center; gap: 10px; padding: 12px; background: white; border: 1px solid var(--line); border-radius: 13px; font-size: .85rem; font-weight: 750; color: #3e5068; }
+    .privacy-item span { font-size: 1.1rem; }
+    .privacy-alert { margin-top: 17px; padding: 15px; border-radius: 14px; background: #fff5da; border: 1px solid #f4e3a6; color: #6c561c; font-size: .86rem; }
+
+    /* quiz */
+    .quiz-section { background: white; }
+    .quiz-shell { max-width: 850px; margin: 0 auto; border-radius: 27px; overflow: hidden; box-shadow: 0 22px 65px rgba(15,55,105,.12); border: 1px solid var(--line); }
+    .quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 22px 27px; background: var(--navy); color: white; }
+    .quiz-head strong { font-size: 1.05rem; }
+    .quiz-count { color: #a9c8ee; font-size: .82rem; font-weight: 800; }
+    .quiz-progress { height: 5px; background: #203d65; }
+    .quiz-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--yellow)); transition: width .3s; }
+    .quiz-body { padding: 29px; }
+    .quiz-topic { color: var(--blue); text-transform: uppercase; font-size: .73rem; font-weight: 950; letter-spacing: .13em; }
+    .quiz-question { color: var(--navy); margin: 8px 0 20px; font-size: 1.45rem; line-height: 1.25; }
+    .quiz-options { display: grid; gap: 10px; }
+    .quiz-option { text-align: left; display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 13px; border: 1px solid #dfe8f4; background: #f9fbff; color: #3f526d; font-weight: 700; transition: all .2s; }
+    .quiz-option:hover:not(:disabled) { border-color: var(--blue); background: #eff6ff; }
+    .option-letter { width: 28px; height: 28px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 9px; background: #e8eff9; color: #466384; font-size: .8rem; font-weight: 950; }
+    .quiz-option.correct { border-color: #65c9a7; background: #e9fbf4; color: #126d52; }
+    .quiz-option.wrong { border-color: #f2a2a9; background: #fff0f1; color: #a43440; }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-feedback { min-height: 48px; padding: 12px 14px; margin-top: 14px; border-radius: 12px; background: #f1f6ff; color: #48617f; font-size: .87rem; }
+    .quiz-feedback.success { background: #e9fbf4; color: #126d52; }
+    .quiz-feedback.error { background: #fff0f1; color: #9c3740; }
+    .quiz-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 17px; }
+    .quiz-score { color: var(--muted); font-size: .84rem; font-weight: 750; }
+    .quiz-result { display: none; text-align: center; padding: 45px 26px 50px; background: linear-gradient(145deg, #f4fbff, #fff); }
+    .quiz-result.show { display: block; animation: fadeUp .35s ease; }
+    .result-medal { width: 80px; height: 80px; margin: 0 auto 17px; display: grid; place-items: center; border-radius: 25px; background: #fff1bf; font-size: 2.5rem; }
+    .quiz-result h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.8rem; }
+    .quiz-result p { color: var(--muted); max-width: 510px; margin: 0 auto 18px; }
+
+    /* references / footer */
+    .sources-section { background: #edf5ff; }
+    .source-list { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .source-card { display: flex; flex-direction: column; gap: 9px; padding: 20px; border-radius: 17px; border: 1px solid #dbe7f6; background: white; }
+    .source-type { color: var(--blue); font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 950; }
+    .source-card h3 { margin: 0; color: var(--navy); font-size: 1rem; line-height: 1.35; }
+    .source-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .source-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; color: var(--blue); font-size: .82rem; font-weight: 850; text-decoration: none; }
+    .source-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .source-note { margin-top: 18px; padding: 15px 17px; border-radius: 14px; color: #5d501c; background: #fff7dc; border: 1px solid #f3e5ac; font-size: .81rem; }
+    footer { background: #06152e; color: white; padding: 38px 0; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .footer-brand { font-weight: 950; font-size: 1.16rem; letter-spacing: -.03em; }
+    .footer-brand span { color: var(--cyan); }
+    .footer-row p { color: #8ba8cc; margin: 5px 0 0; font-size: .8rem; }
+    .footer-message { color: #d5e4f7; text-align: right; font-size: .86rem; font-weight: 750; }
+    .back-top { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 15px; color: var(--navy); background: var(--yellow); box-shadow: 0 9px 25px rgba(10,35,70,.2); opacity: 0; pointer-events: none; transform: translateY(8px); transition: all .2s; font-size: 1.25rem; font-weight: 950; }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 980px) {
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .77rem; }
+      .hero-grid { gap: 25px; }
+      .reality-layout { grid-template-columns: 1fr; }
+      .reality-copy { position: relative; top: auto; }
+      .four-grid { grid-template-columns: repeat(2, 1fr); }
+      .prompt-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .section { padding: 70px 0; }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 17px 22px 21px; background: #071b3d; border-top: 1px solid rgba(255,255,255,.1); flex-direction: column; align-items: stretch; gap: 0; box-shadow: 0 16px 28px rgba(0,0,0,.16); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 2px; font-size: .9rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+      .nav-links .nav-cta { margin-top: 12px; text-align: center; border: 0; }
+      .hero { padding: 63px 0 70px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(3rem, 14vw, 4.7rem); }
+      .hero-art { min-height: 310px; margin-top: 12px; }
+      .hero-svg { max-width: 430px; }
+      .float-a { left: 0; top: 2%; }
+      .float-b { right: 0; bottom: 5%; }
+      .scroll-cue { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-card { min-height: 175px; padding: 17px; }
+      .stat-wide { grid-template-columns: 1fr; gap: 10px; }
+      .comic-intro { display: block; }
+      .comic-board { padding: 14px; }
+      .comic-stage { grid-template-columns: 1fr; }
+      .comic-scene-art { min-height: 230px; }
+      .comic-controls { flex-wrap: wrap; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .four-example { grid-template-columns: 1fr; }
+      .privacy-layout { grid-template-columns: 1fr; }
+      .privacy-visual { min-height: 270px; }
+      .privacy-visual svg { width: 215px; }
+      .source-list { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+      .footer-message { text-align: left; }
+    }
+    @media (max-width: 450px) {
+      .brand { font-size: .88rem; }
+      .brand-mark { width: 35px; height: 35px; }
+      .hero-meta { align-items: flex-start; }
+      .hero-meta span { line-height: 1.3; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-wide { grid-column: auto; }
+      .four-grid { grid-template-columns: 1fr; }
+      .privacy-list { grid-template-columns: 1fr; }
+      .quiz-head, .quiz-body { padding-left: 18px; padding-right: 18px; }
+      .quiz-question { font-size: 1.25rem; }
+      .comic-topline { flex-wrap: wrap; }
+      .comic-progress { max-width: none; order: 3; flex-basis: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="How to use AI – về trang chủ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M7.5 8.5h9A2.5 2.5 0 0 1 19 11v6a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17v-6a2.5 2.5 0 0 1 2.5-2.5Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 13h.01M15 13h.01M9 16h6M12 8.5V5m-2 0h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 12v3m18-3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>HOW TO USE AI?<small>KING · 11T4</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Mở menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
+        <a href="#thuc-trang">Thực trạng</a>
+        <a href="#truyen-tranh">Truyện tranh</a>
+        <a href="#bon-dung">4 ĐÚNG</a>
+        <a href="#prompt">Prompt</a>
+        <a href="#bao-mat">Bảo mật</a>
+        <a href="#thu-thach" class="nav-cta">Thử thách AI ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-tag"><span class="pulse"></span> AN TOÀN TRÊN KHÔNG GIAN SỐ</div>
+          <h1>HOW TO <span>USE AI?</span></h1>
+          <p class="hero-lead">AI có thể giúp bạn học nhanh hơn. Nhưng học thật sự vẫn bắt đầu từ chính bạn.</p>
+          <div class="hero-message">“AI là trợ lý giúp bạn học giỏi hơn, không phải người học thay bạn.”</div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#thuc-trang">Khám phá ngay <span aria-hidden="true">↘</span></a>
+            <a class="btn btn-secondary" href="#truyen-tranh">Xem câu chuyện <span aria-hidden="true">▶</span></a>
+          </div>
+          <div class="hero-meta"><strong>KING – 11T4</strong><span>•</span><span>THPT FPT Cần Thơ</span><span>•</span><span>Project X3</span></div>
+        </div>
+        <div class="hero-art" aria-label="Minh họa học sinh sử dụng AI như một trợ lý học tập">
+          <div class="art-glow"></div>
+          <div class="float-chip float-a"><span>✦</span> Hỏi rõ hơn</div>
+          <div class="float-chip float-b"><span>✓</span> Kiểm chứng nhé!</div>
+          <svg class="hero-svg" viewBox="0 0 560 440" role="img" aria-label="Học sinh học cùng trợ lý AI trên màn hình">
+            <defs>
+              <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8faff"/><stop offset="1" stop-color="#9bbcff"/></linearGradient>
+              <linearGradient id="hoodieGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#31c7dd"/><stop offset="1" stop-color="#1769e8"/></linearGradient>
+            </defs>
+            <circle cx="280" cy="220" r="184" fill="#43d3ed" opacity=".09"/>
+            <circle cx="280" cy="220" r="150" fill="none" stroke="#7feeff" stroke-opacity=".2" stroke-width="2" stroke-dasharray="5 11"/>
+            <rect x="157" y="66" width="255" height="196" rx="19" fill="#071a39" stroke="#79dff2" stroke-width="3"/>
+            <rect x="171" y="81" width="227" height="164" rx="11" fill="url(#screenGrad)"/>
+            <rect x="185" y="95" width="91" height="13" rx="6" fill="#fff" opacity=".75"/>
+            <rect x="185" y="119" width="152" height="8" rx="4" fill="#79a8d8" opacity=".65"/>
+            <rect x="185" y="137" width="125" height="8" rx="4" fill="#79a8d8" opacity=".45"/>
+            <rect x="185" y="166" width="187" height="56" rx="11" fill="#fff"/>
+            <circle cx="205" cy="185" r="9" fill="#1769e8"/>
+            <path d="M201 185h8m-4-4v8" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="222" y="179" width="117" height="7" rx="3" fill="#8da9ca"/>
+            <rect x="222" y="194" width="137" height="7" rx="3" fill="#b0c4df"/>
+            <rect x="222" y="208" width="86" height="6" rx="3" fill="#b0c4df"/>
+            <path d="M265 262h38l17 30h-72l17-30Z" fill="#244878"/>
+            <path d="M226 293h116" stroke="#76daf0" stroke-width="8" stroke-linecap="round"/>
+            <!-- student -->
+            <path d="M67 395c5-66 43-104 100-104 54 0 93 39 99 104H67Z" fill="url(#hoodieGrad)"/>
+            <path d="M114 296c9 26 28 40 54 40 25 0 43-14 53-40l-13-15h-81l-13 15Z" fill="#f0b78e"/>
+            <ellipse cx="167" cy="221" rx="58" ry="68" fill="#f5c49b"/>
+            <path d="M109 221c-5-53 17-91 65-91 43 0 61 29 61 69-13-8-22-24-26-39-25 23-59 32-100 27v34Z" fill="#172d4f"/>
+            <path d="M113 205c-17-4-20 19-7 28 4 3 8 4 12 3" fill="#f0b78e"/>
+            <path d="M218 205c17-4 20 19 7 28-4 3-8 4-12 3" fill="#e9ae84"/>
+            <circle cx="148" cy="222" r="4" fill="#263b56"/><circle cx="185" cy="222" r="4" fill="#263b56"/>
+            <path d="M153 250c9 7 19 7 28 0" stroke="#a9554f" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M116 290c20-19 83-21 103 0" fill="none" stroke="#d7f7ff" stroke-width="6" stroke-linecap="round"/>
+            <!-- bot -->
+            <rect x="390" y="267" width="104" height="108" rx="27" fill="#fff" stroke="#78def1" stroke-width="4"/>
+            <rect x="406" y="286" width="72" height="52" rx="16" fill="#dffaff"/>
+            <circle cx="427" cy="309" r="5" fill="#1769e8"/><circle cx="457" cy="309" r="5" fill="#1769e8"/>
+            <path d="M430 324h24" stroke="#1769e8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M442 267v-17m-8 0h16" stroke="#78def1" stroke-width="4" stroke-linecap="round"/>
+            <path d="M390 310h-11m115 0h11" stroke="#78def1" stroke-width="5" stroke-linecap="round"/>
+            <rect x="408" y="347" width="68" height="11" rx="5" fill="#1769e8" opacity=".14"/>
+            <!-- sparkles -->
+            <path d="m472 104 6 16 16 6-16 6-6 16-6-16-16-6 16-6 6-16Z" fill="#ffd85a"/>
+            <path d="m83 95 4 11 11 4-11 4-4 11-4-11-11-4 11-4 4-11Z" fill="#42d5e8"/>
+            <circle cx="510" cy="215" r="6" fill="#ffd85a"/><circle cx="50" cy="281" r="5" fill="#42d5e8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="scroll-cue">Cuộn xuống để khám phá ↓</div>
+    </section>
+
+    <div class="marquee" aria-label="Thông điệp chính">
+      <div class="marquee-inner"><span>HỎI RÕ <b>✦</b></span><span>KIỂM CHỨNG <b>✦</b></span><span>GIỮ AN TOÀN <b>✦</b></span><span>ĐỪNG ĐỂ AI HỌC THAY BẠN <b>✦</b></span><span>HỎI RÕ <b>✦</b></span><span>KIỂM CHỨNG <b>✦</b></span></div>
+    </div>
+
+    <section class="section reality" id="thuc-trang">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">01 / Nhìn thẳng thực tế</span>
+          <h2>AI đã ở trong lớp học.<br />Bạn đang dùng AI thế nào?</h2>
+          <p>AI có thể giúp việc học thuận tiện hơn. Điều quan trọng không phải là dùng hay không dùng, mà là bạn có còn chủ động suy nghĩ và kiểm tra câu trả lời hay không.</p>
+        </div>
+        <div class="reality-layout">
+          <aside class="reality-copy reveal">
+            <span class="section-kicker" style="color:var(--cyan)">Một thói quen cần thay đổi</span>
+            <h3>Từ “làm hộ mình” thành “giúp mình hiểu”.</h3>
+            <p>Nhiều bạn dùng chatbot để giải bài, viết nội dung hoặc tìm thông tin. Rủi ro xuất hiện khi câu trả lời được chép lại mà chưa đọc, chưa hiểu và chưa kiểm chứng.</p>
+            <ul class="reality-list">
+              <li><span>✦</span> Chép nguyên văn câu trả lời AI.</li>
+              <li><span>✦</span> Tin AI luôn đúng vì câu trả lời nghe rất hợp lý.</li>
+              <li><span>✦</span> Bỏ qua bước tự suy nghĩ và kiểm tra nguồn.</li>
+              <li><span>✦</span> Chia sẻ dữ liệu cá nhân không cần thiết.</li>
+            </ul>
+          </aside>
+          <div class="stats-area reveal">
+            <div class="stats-grid">
+              <article class="stat-card">
+                <div class="stat-number">95,9%</div>
+                <h4>Học sinh Việt Nam được khảo sát từng sử dụng chatbot AI cho mục đích học tập</h4>
+                <p>7.353 học sinh tại 194 trường; dữ liệu PISA 2025 được Báo Thanh Niên dẫn lại.</p>
+                <a class="source-mini" href="https://thanhnien.vn/gan-96-hoc-sinh-viet-dung-ai-ty-le-cao-nhat-the-gioi-185260910183700006.htm" target="_blank" rel="noopener">Xem bài báo ↗</a>
+              </article>
+              <article class="stat-card">
+                <div class="stat-number">87,4%</div>
+                <h4>Học sinh trong khảo sát tại Cần Thơ sử dụng ChatGPT</h4>
+                <p>Khảo sát 500 học sinh khối 10–12 tại 3 trường, theo hồ sơ dự án.</p>
+                <a class="source-mini" href="https://vjol.info.vn/tctbgd/article/view/126705" target="_blank" rel="noopener">Nguồn bài nghiên cứu ↗</a>
+              </article>
+              <article class="stat-card stat-wide">
+                <div class="stat-number">64,8%</div>
+                <div>
+                  <h4>Ít khi kiểm chứng thông tin từ ChatGPT</h4>
+                  <p>Tỷ lệ được trích trong hồ sơ nhóm từ khảo sát tại Cần Thơ. Cần đối chiếu bài nghiên cứu gốc khi sử dụng trong báo cáo chính thức.</p>
+                  <a class="source-mini" href="https://vjol.info.vn/tctbgd/article/view/126705" target="_blank" rel="noopener">Kiểm tra nguồn ↗</a>
+                </div>
+              </article>
+            </div>
+            <div class="source-warning"><strong>Lưu ý về số liệu:</strong> 95,9% là kết quả trong nhóm học sinh Việt Nam tham gia PISA 2025, không đại diện cho toàn bộ mọi lứa tuổi. Hai số liệu 87,4% và 64,8% được giữ theo hồ sơ dự án; đường dẫn bài gốc cần được nhóm kiểm tra lại khi truy cập.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section comic-section" id="truyen-tranh">
+      <div class="container">
+        <div class="comic-intro">
+          <div class="section-head reveal">
+            <span class="eyebrow">02 / Truyện tranh tương tác</span>
+            <h2>Một ngày cùng AI:<br />Khi trợ lý thành “người làm hộ”</h2>
+            <p>Theo chân Minh trong một ngày học tập. Mỗi lựa chọn sẽ cho thấy cách dùng AI có thể tạo ra kết quả rất khác nhau.</p>
+          </div>
+          <div class="reveal" style="margin-bottom:34px"><span class="live-pill">CÂU CHUYỆN 6 KHUNG</span></div>
+        </div>
+        <div class="comic-board reveal">
+          <div class="comic-topline">
+            <strong id="comicCount">KHUNG 01 / 06</strong>
+            <div class="comic-progress" aria-label="Tiến trình câu chuyện"><span id="comicProgress"></span></div>
+            <span style="font-size:.78rem;color:#6b7f99;font-weight:800">MINH & AI</span>
+          </div>
+          <div class="comic-stage">
+            <div class="comic-scene-art" id="comicArt">
+              <span class="scene-bubble" id="sceneBubble">Một buổi tối làm bài</span>
+              <svg id="comicSvg" viewBox="0 0 360 270" role="img" aria-label="Minh đang học cùng máy tính">
+                <rect x="0" y="0" width="360" height="270" rx="20" fill="#dff7ff"/>
+                <circle cx="275" cy="53" r="25" fill="#fff1b9"/>
+                <rect x="64" y="143" width="235" height="14" rx="7" fill="#7b9dc6"/>
+                <path d="M80 157h205v60H80z" fill="#b6d4f7"/>
+                <rect x="190" y="84" width="112" height="68" rx="8" fill="#173b69"/>
+                <rect x="197" y="91" width="98" height="53" rx="4" fill="#a8eff7"/>
+                <circle cx="246" cy="111" r="10" fill="#1769e8"/><path d="M239 128h14" stroke="#1769e8" stroke-width="3" stroke-linecap="round"/>
+                <path d="M229 153h35l9 10h-53z" fill="#557baa"/>
+                <circle cx="116" cy="100" r="31" fill="#f1bd94"/><path d="M86 98c-1-34 19-47 43-38 17 6 22 20 18 42-10-8-18-19-20-26-11 13-24 18-41 22Z" fill="#243957"/>
+                <path d="M70 220c2-48 22-75 48-75s49 27 51 75H70Z" fill="#2d88ed"/>
+                <circle cx="107" cy="100" r="3" fill="#213654"/><circle cx="128" cy="100" r="3" fill="#213654"/><path d="M108 116q10 8 19 0" fill="none" stroke="#9e554e" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M145 173q25-16 42 1" fill="none" stroke="#f1bd94" stroke-width="10" stroke-linecap="round"/>
+                <rect x="39" y="226" width="282" height="12" rx="6" fill="#89a8d1" opacity=".5"/>
+              </svg>
+            </div>
+            <div class="comic-copy">
+              <div class="scene-label" id="sceneLabel">CẢNH 1 · BẮT ĐẦU</div>
+              <h3 id="sceneTitle">Người bạn AI</h3>
+              <p id="sceneText">Minh có bài tập cần hoàn thành. Bạn mở chatbot và nhờ AI gợi ý lời giải. Câu trả lời xuất hiện rất nhanh, Minh thấy nhẹ nhõm.</p>
+              <div class="dialogue" id="sceneDialogue">Minh: “Nhanh thật! Có AI hỗ trợ thì mình đỡ bí ý tưởng hơn.”</div>
+            </div>
+          </div>
+          <div class="comic-choice" id="comicChoice">
+            <h4 id="choiceQuestion">Minh nên làm gì tiếp theo?</h4>
+            <div class="choice-row" id="choiceOptions">
+              <button class="choice-btn" data-feedback="Tốt! Hãy đọc, tự giải thích lại và dùng AI để làm rõ phần chưa hiểu.">Đọc và tự giải thích lại</button>
+              <button class="choice-btn" data-feedback="Chưa ổn. Chép ngay có thể khiến Minh nộp bài mà chưa hiểu kiến thức.">Chép luôn cho nhanh</button>
+            </div>
+            <div class="choice-feedback" id="choiceFeedback" aria-live="polite"></div>
+          </div>
+          <div class="comic-controls">
+            <button class="btn btn-outline btn-small" id="comicPrev" disabled>← Trước</button>
+            <div class="comic-dots" id="comicDots" aria-label="Chọn khung truyện"></div>
+            <button class="btn btn-primary btn-small" id="comicNext">Khung tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section compare-section" id="loi-ich">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">03 / Chọn cách sử dụng</span>
+          <h2>Cùng một công cụ,<br />hai cách học khác nhau</h2>
+          <p>AI không tự quyết định bạn học tốt hay không. Cách bạn sử dụng mới tạo nên khác biệt.</p>
+        </div>
+        <div class="compare-grid">
+          <article class="compare-card good reveal">
+            <div class="compare-title"><div class="compare-icon">🌱</div><h3>Dùng AI đúng cách</h3></div>
+            <div class="compare-items">
+              <div class="compare-item"><i>✓</i><span><b>Hiểu bài sâu hơn:</b> nhờ AI giải thích khái niệm khó bằng ví dụ dễ hiểu.</span></div>
+              <div class="compare-item"><i>✓</i><span><b>Tiết kiệm thời gian:</b> tìm ý tưởng, lập kế hoạch và hệ thống kiến thức.</span></div>
+              <div class="compare-item"><i>✓</i><span><b>Chủ động tư duy:</b> tự thử trước, sau đó nhờ AI góp ý hoặc chỉ ra điểm chưa ổn.</span></div>
+              <div class="compare-item"><i>✓</i><span><b>Học có trách nhiệm:</b> kiểm tra thông tin và trình bày bằng hiểu biết của mình.</span></div>
+            </div>
+          </article>
+          <article class="compare-card bad reveal">
+            <div class="compare-title"><div class="compare-icon">🌀</div><h3>Lạm dụng AI</h3></div>
+            <div class="compare-items">
+              <div class="compare-item"><i>!</i><span><b>Phụ thuộc đáp án:</b> chép câu trả lời mà không hiểu cách làm.</span></div>
+              <div class="compare-item"><i>!</i><span><b>Dễ mắc lỗi:</b> tin nội dung nghe có vẻ hợp lý dù có thể sai.</span></div>
+              <div class="compare-item"><i>!</i><span><b>Bỏ lỡ quá trình học:</b> ít rèn luyện phân tích và giải quyết vấn đề.</span></div>
+              <div class="compare-item"><i>!</i><span><b>Rủi ro riêng tư:</b> đưa dữ liệu cá nhân hoặc tài liệu nhạy cảm lên công cụ trực tuyến.</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="compare-note reveal">Hãy để AI làm <strong>trợ lý</strong>, không phải “người làm bài thuê” của bạn.</div>
+      </div>
+    </section>
+
+    <section class="section four-section" id="bon-dung">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">04 / Ghi nhớ mỗi lần mở AI</span>
+          <h2>Bí kíp <span style="color:var(--blue)">4 ĐÚNG</span></h2>
+          <p>Bốn bước đơn giản giúp bạn học chủ động hơn, giảm nguy cơ tin sai và bảo vệ thông tin của mình.</p>
+        </div>
+        <div class="four-grid">
+          <article class="four-card reveal">
+            <div class="four-number">01 / PURPOSE</div><div class="four-icon">🎯</div>
+            <h3>ĐÚNG MỤC ĐÍCH</h3>
+            <p>Dùng AI để hỗ trợ tìm hiểu, luyện tập và phát triển ý tưởng; không giao toàn bộ việc học cho AI.</p>
+            <button class="text-btn" aria-expanded="false">Tìm hiểu thêm</button>
+            <div class="four-detail">Ví dụ: Hãy tự thử bài Toán trước. Khi mắc ở một bước, nhờ AI gợi ý hoặc giải thích phần bạn chưa hiểu.</div>
+          </article>
+          <article class="four-card reveal">
+            <div class="four-number">02 / PROMPT</div><div class="four-icon">💬</div>
+            <h3>ĐÚNG CÁCH HỎI</h3>
+            <p>Nêu rõ vai trò, nhiệm vụ, bối cảnh và yêu cầu để AI hiểu bạn cần gì.</p>
+            <button class="text-btn" aria-expanded="false">Tìm hiểu thêm</button>
+            <div class="four-detail">Thay vì “Giải bài này”, hãy nói rõ lớp, kiến thức đang học, phần chưa hiểu và muốn được hướng dẫn từng bước.</div>
+          </article>
+          <article class="four-card reveal">
+            <div class="four-number">03 / VERIFY</div><div class="four-icon">🔎</div>
+            <h3>ĐÚNG KIỂM CHỨNG</h3>
+            <p>Đối chiếu thông tin bằng sách giáo khoa, tài liệu học tập và nguồn đáng tin cậy.</p>
+            <button class="text-btn" aria-expanded="false">Tìm hiểu thêm</button>
+            <div class="four-detail">Kiểm tra tên khái niệm, công thức, số liệu, tác giả và đường dẫn. Với nội dung quan trọng, hãy đối chiếu từ hơn một nguồn đáng tin cậy.</div>
+          </article>
+          <article class="four-card reveal">
+            <div class="four-number">04 / PRIVACY</div><div class="four-icon">🛡️</div>
+            <h3>ĐÚNG AN TOÀN</h3>
+            <p>Giữ kín mật khẩu, giấy tờ định danh và dữ liệu cá nhân của mình cũng như người khác.</p>
+            <button class="text-btn" aria-expanded="false">Tìm hiểu thêm</button>
+            <div class="four-detail">Chỉ cung cấp thông tin cần thiết. Đọc chính sách dữ liệu của công cụ và không tải lên tài liệu riêng tư nếu chưa được phép.</div>
+          </article>
+        </div>
+        <div class="four-example reveal">
+          <strong>Ví dụ: Prompt tốt hơn</strong>
+          <p><b>Chưa tốt:</b> “Giải bài này.” &nbsp;→&nbsp; <b>Tốt hơn:</b> “Bạn hãy đóng vai giáo viên Toán lớp 11. Giải thích từng bước bằng kiến thức cơ bản, nêu lý do chọn công thức và chỉ ra lỗi thường gặp.”</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section prompt-section" id="prompt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">05 / Phòng thực hành prompt</span>
+          <h2>Viết câu hỏi rõ,<br />nhận câu trả lời hữu ích</h2>
+          <p>Một prompt tốt không cần dài dòng. Chỉ cần đủ thông tin để AI hiểu vai trò, nhiệm vụ và cách bạn muốn nhận câu trả lời.</p>
+        </div>
+        <div class="prompt-layout">
+          <div class="prompt-formula reveal">
+            <div class="formula-row"><div class="formula-symbol">01</div><div><b>Vai trò</b><small>AI nên đóng vai ai?</small></div></div>
+            <div class="formula-row"><div class="formula-symbol">02</div><div><b>Nhiệm vụ</b><small>Bạn muốn AI làm gì?</small></div></div>
+            <div class="formula-row"><div class="formula-symbol">03</div><div><b>Bối cảnh</b><small>Thông tin nào giúp AI hiểu đúng?</small></div></div>
+            <div class="formula-row"><div class="formula-symbol">04</div><div><b>Yêu cầu</b><small>Muốn câu trả lời trình bày thế nào?</small></div></div>
+            <div style="padding:15px 17px;border:1px solid rgba(66,213,232,.24);border-radius:15px;color:#b9d8ef;font-size:.84rem">Mẹo nhỏ: Đừng yêu cầu AI làm thay toàn bộ. Hãy yêu cầu AI giải thích, đặt câu hỏi gợi mở hoặc góp ý phần bạn đã tự làm.</div>
+          </div>
+          <div class="prompt-panel reveal">
+            <div class="panel-heading"><h3>Thử tạo prompt của bạn</h3><span class="live-pill">THỰC HÀNH</span></div>
+            <div class="field"><label for="promptRole">1. Vai trò của AI</label><input id="promptRole" value="giáo viên Toán lớp 11" placeholder="Ví dụ: gia sư tiếng Anh" /></div>
+            <div class="field"><label for="promptTask">2. Nhiệm vụ</label><input id="promptTask" value="giải thích cách giải phương trình lượng giác" placeholder="Bạn cần AI giúp việc gì?" /></div>
+            <div class="field"><label for="promptContext">3. Bối cảnh</label><textarea id="promptContext">Mình đang ôn tập Toán 11 và chưa hiểu cách biến đổi phương trình.</textarea></div>
+            <div class="field"><label for="promptFormat">4. Yêu cầu trình bày</label><select id="promptFormat"><option value="Giải thích từng bước bằng ngôn ngữ đơn giản, nêu lý do ở mỗi bước và đưa một ví dụ tương tự để mình tự luyện.">Từng bước, dễ hiểu, có ví dụ</option><option value="Đặt câu hỏi gợi mở để mình tự tìm ra cách giải, không đưa đáp án ngay.">Gợi ý, không cho đáp án ngay</option><option value="Tóm tắt thành các ý chính và liệt kê những lỗi thường gặp.">Tóm tắt ý chính và lỗi thường gặp</option><option value="Đưa ra nhận xét, chỉ rõ điểm đúng và điểm cần sửa trong phần mình đã làm.">Góp ý bài làm của mình</option></select></div>
+            <button class="btn btn-primary btn-small" id="generatePrompt">Tạo prompt hoàn chỉnh ✦</button>
+            <div class="prompt-output" id="promptOutput" aria-live="polite">Bạn hãy đóng vai giáo viên Toán lớp 11. Hãy giải thích cách giải phương trình lượng giác. Mình đang ôn tập Toán 11 và chưa hiểu cách biến đổi phương trình. Giải thích từng bước bằng ngôn ngữ đơn giản, nêu lý do ở mỗi bước và đưa một ví dụ tương tự để mình tự luyện.</div>
+            <div class="prompt-actions"><button class="btn btn-outline btn-small" id="copyPrompt">Sao chép prompt</button><button class="btn btn-outline btn-small" id="resetPrompt">Đặt lại mẫu</button></div>
+            <p class="prompt-hint" id="copyHint" aria-live="polite">Prompt được tạo ngay trên trình duyệt; nội dung bạn nhập không được gửi đi đâu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section privacy-section" id="bao-mat">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">06 / Bảo vệ dữ liệu cá nhân</span>
+          <h2>Thông tin của bạn<br />không phải dữ liệu để thử</h2>
+          <p>Trước khi tải nội dung lên một công cụ trực tuyến, hãy dừng lại và tự hỏi: “Thông tin này có thật sự cần thiết không?”</p>
+        </div>
+        <div class="privacy-layout">
+          <div class="privacy-visual reveal" aria-label="Minh họa chiếc khiên bảo vệ thông tin">
+            <svg viewBox="0 0 260 260" role="img" aria-label="Khiên bảo mật">
+              <defs><linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f91ff"/><stop offset="1" stop-color="#1456c5"/></linearGradient></defs>
+              <circle cx="130" cy="130" r="95" fill="#fff" opacity=".45"/>
+              <path d="M130 33 202 62v55c0 52-29 86-72 111-43-25-72-59-72-111V62l72-29Z" fill="url(#shield)" stroke="#fff" stroke-width="7"/>
+              <rect x="96" y="112" width="68" height="52" rx="12" fill="#e9fbff"/>
+              <path d="M108 112V96c0-13 9-23 22-23s22 10 22 23v16" fill="none" stroke="#e9fbff" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="130" cy="135" r="7" fill="#1769e8"/><path d="M130 141v10" stroke="#1769e8" stroke-width="5" stroke-linecap="round"/>
+              <path d="m72 79 7 7m102-8-7 7M75 180l-8 8m118-8 8 8" stroke="#ffd85a" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="privacy-copy reveal">
+            <h3>Không nên tùy tiện chia sẻ</h3>
+            <p>Không nhập những thông tin có thể nhận diện, truy cập tài khoản hoặc ảnh hưởng đến quyền riêng tư của bạn và người khác.</p>
+            <div class="privacy-list">
+              <div class="privacy-item"><span>🔑</span>Mật khẩu, mã OTP</div>
+              <div class="privacy-item"><span>🪪</span>Số CCCD, giấy tờ</div>
+              <div class="privacy-item"><span>📱</span>Số điện thoại cá nhân</div>
+              <div class="privacy-item"><span>📍</span>Địa chỉ nhà, vị trí riêng</div>
+              <div class="privacy-item"><span>🗂️</span>Tài liệu nội bộ, riêng tư</div>
+              <div class="privacy-item"><span>🖼️</span>Ảnh riêng tư của người khác</div>
+            </div>
+            <div class="privacy-alert"><b>Ghi nhớ:</b> Chỉ chia sẻ dữ liệu thật sự cần thiết, được phép chia sẻ và phù hợp với mục đích sử dụng. Hãy đọc cài đặt quyền riêng tư của từng nền tảng.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="thu-thach">
+      <div class="container">
+        <div class="section-head reveal" style="margin-left:auto;margin-right:auto;text-align:center">
+          <span class="eyebrow">07 / Kiểm tra nhanh</span>
+          <h2>Bạn đã là người dùng AI thông minh?</h2>
+          <p style="margin-left:auto;margin-right:auto">Thử sức với 6 tình huống quen thuộc. Mỗi câu trả lời đều có giải thích để bạn rút kinh nghiệm.</p>
+        </div>
+        <div class="quiz-shell reveal">
+          <div class="quiz-head"><strong>AI SMART CHECK</strong><span class="quiz-count" id="quizCount">CÂU 1 / 6</span></div>
+          <div class="quiz-progress"><span id="quizProgress"></span></div>
+          <div class="quiz-body" id="quizBody">
+            <div class="quiz-topic" id="quizTopic">KIỂM CHỨNG</div>
+            <h3 class="quiz-question" id="quizQuestion">AI đưa ra một dữ kiện nghe rất hợp lý. Bạn nên làm gì?</h3>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" aria-live="polite">Chọn một phương án để xem giải thích.</div>
+            <div class="quiz-footer"><span class="quiz-score" id="quizScore">Điểm: 0</span><button class="btn btn-primary btn-small" id="quizNext" disabled>Tiếp theo →</button></div>
+          </div>
+          <div class="quiz-result" id="quizResult">
+            <div class="result-medal">🏆</div>
+            <h3 id="resultTitle">Bạn đã hoàn thành!</h3>
+            <p id="resultText"></p>
+            <button class="btn btn-primary" id="quizRestart">Làm lại thử thách ↻</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sources-section" id="nguon">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">08 / Tài liệu tham khảo</span>
+          <h2>Thông tin có nguồn,<br />chia sẻ có trách nhiệm</h2>
+          <p>Các số liệu và nhận định trong website được dẫn từ hồ sơ dự án và những bài báo/nguồn được nhóm sử dụng. Hãy mở nguồn để đọc đầy đủ ngữ cảnh.</p>
+        </div>
+        <div class="source-list">
+          <article class="source-card reveal">
+            <span class="source-type">Nghiên cứu được hồ sơ nhóm dẫn</span>
+            <h3>Nguyễn Thị Hòa và cộng sự – Tạp chí Thiết bị Giáo dục, số 341, kỳ 1 tháng 11/2025</h3>
+            <p>Hồ sơ nhóm trích số liệu khảo sát 500 học sinh khối 10–12 tại 3 trường ở Cần Thơ. Đường dẫn bài gốc cần được kiểm tra trực tiếp.</p>
+            <a class="source-link" href="https://vjol.info.vn/tctbgd/article/view/126705" target="_blank" rel="noopener">Mở bài nghiên cứu ↗</a>
+          </article>
+          <article class="source-card reveal">
+            <span class="source-type">Báo Thanh Niên · 10/09/2026</span>
+            <h3>Gần 96% học sinh Việt dùng AI, tỷ lệ cao nhất thế giới</h3>
+            <p>Bài báo dẫn dữ liệu PISA 2025: 7.353 học sinh Việt Nam từ 194 trường; tỷ lệ 95,9% nói về việc sử dụng chatbot AI cho mục đích học tập.</p>
+            <a class="source-link" href="https://thanhnien.vn/gan-96-hoc-sinh-viet-dung-ai-ty-le-cao-nhat-the-gioi-185260910183700006.htm" target="_blank" rel="noopener">Đọc bài Thanh Niên ↗</a>
+          </article>
+          <article class="source-card reveal">
+            <span class="source-type">VietnamPlus · 15/12/2023</span>
+            <h3>Nghiên cứu: ChatGPT không làm tăng gian lận tại các trường trung học ở Mỹ</h3>
+            <p>Bài viết dẫn khảo sát tại 40 trường trung học Mỹ, ghi nhận tỷ lệ gian lận không thay đổi có ý nghĩa thống kê sau khi ChatGPT ra mắt. Không nên suy rộng kết quả này cho mọi trường hợp.</p>
+            <a class="source-link" href="https://www.vietnamplus.vn/nghien-cuu-chatgpt-khong-lam-tang-gian-lan-tai-cac-truong-trung-hoc-o-m%e1%bb%b9-post915774.vnp" target="_blank" rel="noopener">Đọc bài VietnamPlus ↗</a>
+          </article>
+          <article class="source-card reveal">
+            <span class="source-type">Báo Văn hóa · 25/10/2026</span>
+            <h3>AI làm bài hộ: Học sinh có nguy cơ mất kỹ năng thật?</h3>
+            <p>Bài viết bàn về nguy cơ khi AI thay thế quá trình tư duy và nhấn mạnh việc chuyển từ “nhờ làm hộ” sang “hỗ trợ”.</p>
+            <a class="source-link" href="https://baovanhoa.vn/ai-lam-bai-ho-hoc-sinh-co-nguy-co-mat-ky-nang-that-278998.html" target="_blank" rel="noopener">Đọc bài Báo Văn hóa ↗</a>
+          </article>
+        </div>
+        <div class="source-note reveal"><b>Minh bạch nguồn:</b> Số liệu địa phương 87,4% và 64,8% được ghi theo tài liệu nhóm cung cấp, chưa xác minh độc lập được nội dung bài nghiên cứu gốc trong phiên tạo website. Không sử dụng con số 80% từng xuất hiện ở phần rào cản trong hồ sơ vì chưa có minh chứng chi tiết đi kèm. Khi thuyết trình, nhóm nên mở và kiểm tra lại nguồn gốc.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><div class="footer-brand">HOW TO <span>USE AI?</span></div><p>Project X3 · Truyền thông sáng tạo · THPT FPT Cần Thơ</p><p>Thực hiện bởi nhóm KING – 11T4</p></div>
+      <div class="footer-message">Hỏi đúng – Hiểu sâu – Dùng an toàn.<br /><span style="color:#7f9bbd;font-weight:600">AI hỗ trợ bạn học. Bạn vẫn là người làm chủ.</span></div>
+    </div>
+  </footer>
+  <button class="back-top" id="backTop" aria-label="Lên đầu trang">↑</button>
+
+  <script>
+    // Navigation: mobile menu and back-to-top
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.textContent = '☰';
+    }));
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 550), { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Reveal animations; content remains visible if IntersectionObserver is unavailable.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      }), { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+
+    // Expandable 4-ĐÚNG cards
+    document.querySelectorAll('.four-card .text-btn').forEach(btn => btn.addEventListener('click', () => {
+      const card = btn.closest('.four-card');
+      const open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Thu gọn' : 'Tìm hiểu thêm';
+    }));
+
+    // Comic storyline: six scenes with local inline illustrations.
+    const comicScenes = [
+      {label:'CẢNH 1 · BẮT ĐẦU', title:'Người bạn AI', bubble:'Một buổi tối làm bài', text:'Minh có bài tập cần hoàn thành. Bạn mở chatbot và nhờ AI gợi ý lời giải. Câu trả lời xuất hiện rất nhanh, Minh thấy nhẹ nhõm.', dialogue:'Minh: “Nhanh thật! Có AI hỗ trợ thì mình đỡ bí ý tưởng hơn.”', bg:'#dff7ff', screen:'#a8eff7', person:'#2d88ed', face:'#f1bd94'},
+      {label:'CẢNH 2 · LỐI TẮT', title:'Sao chép cho xong', bubble:'Chỉ cần copy?', text:'Thấy câu trả lời dài và trôi chảy, Minh sao chép gần như toàn bộ để nộp. Bạn chưa đọc kỹ và cũng chưa thử tự giải.', dialogue:'Minh: “Đọc sau cũng được, nộp trước đã!”', bg:'#fff0dc', screen:'#ffe1a8', person:'#e39a36', face:'#f1bd94'},
+      {label:'CẢNH 3 · SỰ CỐ', title:'AI cũng có thể sai', bubble:'Ủa, sao lại thế?', text:'Trong câu trả lời có một bước lập luận không đúng. Khi giáo viên hỏi vì sao làm như vậy, Minh không giải thích được.', dialogue:'Minh: “AI trả lời tự tin quá nên mình tưởng là đúng…”', bg:'#ffe8ed', screen:'#ffc4ce', person:'#dc6b85', face:'#f1bd94'},
+      {label:'CẢNH 4 · CẢNH BÁO', title:'Dữ liệu không phải chuyện đùa', bubble:'Thông tin riêng tư', text:'Minh định tải cả ảnh chụp giấy tờ và thông tin cá nhân lên công cụ trực tuyến để nhờ xử lý. Bạn cùng lớp nhắc Minh dừng lại và xem xét quyền riêng tư.', dialogue:'Bạn: “Khoan đã! Mình chỉ nên chia sẻ dữ liệu thật sự cần thiết thôi.”', bg:'#fff5d9', screen:'#ffe5a1', person:'#d7a52e', face:'#f1bd94'},
+      {label:'CẢNH 5 · THAY ĐỔI', title:'Hỏi rõ – tự kiểm tra', bubble:'Thử một cách khác', text:'Minh tự làm phần mình biết, hỏi AI giải thích đúng chỗ còn vướng và đối chiếu lại với sách giáo khoa.', dialogue:'Minh: “Giải thích từng bước giúp mình nhé. Mình sẽ kiểm tra lại công thức.”', bg:'#e5f7ed', screen:'#b9efd8', person:'#24a77d', face:'#f1bd94'},
+      {label:'CẢNH 6 · KẾT QUẢ', title:'AI trở về đúng vai trò', bubble:'Học chủ động hơn', text:'Minh hiểu bài hơn, biết phần nào cần hỏi và tự chịu trách nhiệm với bài làm. AI vẫn hữu ích – nhưng Minh mới là người học.', dialogue:'Minh: “AI là trợ lý của mình, chứ không phải người học thay mình!”', bg:'#e5f0ff', screen:'#b9d9ff', person:'#3279d8', face:'#f1bd94'}
+    ];
+    const comicArt = document.getElementById('comicArt');
+    const comicCount = document.getElementById('comicCount');
+    const comicProgress = document.getElementById('comicProgress');
+    const comicSvg = document.getElementById('comicSvg');
+    const sceneBubble = document.getElementById('sceneBubble');
+    const sceneLabel = document.getElementById('sceneLabel');
+    const sceneTitle = document.getElementById('sceneTitle');
+    const sceneText = document.getElementById('sceneText');
+    const sceneDialogue = document.getElementById('sceneDialogue');
+    const comicPrev = document.getElementById('comicPrev');
+    const comicNext = document.getElementById('comicNext');
+    const comicChoice = document.getElementById('comicChoice');
+    const choiceFeedback = document.getElementById('choiceFeedback');
+    let comicIndex = 0;
+    function drawComic(index) {
+      const scene = comicScenes[index];
+      comicIndex = index;
+      comicCount.textContent = `KHUNG 0${index + 1} / 06`;
+      comicProgress.style.width = `${((index + 1) / comicScenes.length) * 100}%`;
+      comicArt.style.background = `linear-gradient(145deg, ${scene.bg}, #dce8ff)`;
+      comicSvg.querySelector('rect').setAttribute('fill', scene.bg);
+      comicSvg.querySelector('rect[x="197"]').setAttribute('fill', scene.screen);
+      comicSvg.querySelector('path[d="M70 220c2-48 22-75 48-75s49 27 51 75H70Z"]').setAttribute('fill', scene.person);
+      comicSvg.querySelector('circle[cx="116"]').setAttribute('fill', scene.face);
+      sceneBubble.textContent = scene.bubble;
+      sceneLabel.textContent = scene.label;
+      sceneTitle.textContent = scene.title;
+      sceneText.textContent = scene.text;
+      sceneDialogue.textContent = scene.dialogue;
+      comicPrev.disabled = index === 0;
+      comicPrev.style.opacity = index === 0 ? '.45' : '1';
+      comicNext.textContent = index === comicScenes.length - 1 ? 'Xem lại từ đầu ↻' : 'Khung tiếp theo →';
+      comicChoice.classList.toggle('show', index === 1 || index === 3);
+      choiceFeedback.textContent = '';
+      if (index === 1) {
+        document.getElementById('choiceQuestion').textContent = 'Minh nên làm gì trước khi nộp bài?';
+        document.getElementById('choiceOptions').innerHTML = '<button class="choice-btn" data-feedback="Chính xác! Đọc kỹ, tự giải thích lại và kiểm chứng giúp Minh biết mình có thật sự hiểu không.">Đọc, tự giải thích và kiểm chứng</button><button class="choice-btn" data-feedback="Chưa ổn. Chép ngay có thể khiến Minh nộp bài mà chưa hiểu kiến thức.">Chép luôn cho nhanh</button>';
+      } else if (index === 3) {
+        document.getElementById('choiceQuestion').textContent = 'Khi công cụ AI yêu cầu dữ liệu riêng tư, Minh nên làm gì?';
+        document.getElementById('choiceOptions').innerHTML = '<button class="choice-btn" data-feedback="Đúng! Không chia sẻ dữ liệu nhạy cảm; chỉ cung cấp thông tin cần thiết và được phép chia sẻ.">Dừng lại, không gửi dữ liệu nhạy cảm</button><button class="choice-btn" data-feedback="Không nên. Thông tin định danh và giấy tờ cá nhân cần được bảo vệ.">Gửi hết để AI xử lý tốt hơn</button>';
+      }
+      document.querySelectorAll('#choiceOptions .choice-btn').forEach(btn => btn.addEventListener('click', () => {
+        choiceFeedback.textContent = btn.dataset.feedback;
+        choiceFeedback.style.color = btn.dataset.feedback.startsWith('Đúng') || btn.dataset.feedback.startsWith('Chính xác') ? '#13825f' : '#b44a52';
+      }));
+      document.querySelectorAll('.comic-dot').forEach((dot, i) => dot.classList.toggle('active', i === index));
+    }
+    const comicDots = document.getElementById('comicDots');
+    comicScenes.forEach((_, i) => {
+      const dot = document.createElement('button'); dot.className = `comic-dot${i === 0 ? ' active' : ''}`; dot.setAttribute('aria-label', `Đến khung ${i + 1}`); dot.addEventListener('click', () => drawComic(i)); comicDots.appendChild(dot);
+    });
+    comicPrev.addEventListener('click', () => drawComic(Math.max(0, comicIndex - 1)));
+    comicNext.addEventListener('click', () => drawComic(comicIndex === comicScenes.length - 1 ? 0 : comicIndex + 1));
+    drawComic(0);
+
+    // Prompt builder: data remains on this page; no network request is made.
+    const promptRole = document.getElementById('promptRole');
+    const promptTask = document.getElementById('promptTask');
+    const promptContext = document.getElementById('promptContext');
+    const promptFormat = document.getElementById('promptFormat');
+    const promptOutput = document.getElementById('promptOutput');
+    const copyHint = document.getElementById('copyHint');
+    function buildPrompt() {
+      const role = promptRole.value.trim() || 'một trợ lý học tập';
+      const task = promptTask.value.trim() || 'hỗ trợ mình học một nội dung';
+      const context = promptContext.value.trim() || 'Mình muốn hiểu bài và tự làm được.';
+      promptOutput.textContent = `Bạn hãy đóng vai ${role}. Hãy ${task}. ${context} ${promptFormat.value} Không tự bịa thông tin; nếu chưa chắc chắn, hãy nói rõ điều đó và gợi ý nguồn để mình kiểm tra.`;
+      copyHint.textContent = 'Prompt đã được cập nhật. Bạn có thể sao chép để sử dụng.';
+    }
+    document.getElementById('generatePrompt').addEventListener('click', buildPrompt);
+    document.getElementById('copyPrompt').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(promptOutput.textContent);
+        copyHint.textContent = 'Đã sao chép prompt! Hãy dán vào công cụ AI bạn đang sử dụng.';
+      } catch (error) {
+        const range = document.createRange(); range.selectNodeContents(promptOutput);
+        const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+        copyHint.textContent = 'Trình duyệt chưa cho phép sao chép tự động. Prompt đã được chọn – nhấn Ctrl+C để sao chép.';
+      }
+    });
+    document.getElementById('resetPrompt').addEventListener('click', () => {
+      promptRole.value = 'giáo viên Toán lớp 11';
+      promptTask.value = 'giải thích cách giải phương trình lượng giác';
+      promptContext.value = 'Mình đang ôn tập Toán 11 và chưa hiểu cách biến đổi phương trình.';
+      promptFormat.selectedIndex = 0;
+      buildPrompt();
+    });
+
+    // Six-question quiz with explanations and local score only.
+    const questions = [
+      {topic:'KIỂM CHỨNG', q:'AI đưa ra một dữ kiện nghe rất hợp lý. Bạn nên làm gì?', opts:['Tin ngay vì AI trả lời rất tự tin.','Đối chiếu với sách giáo khoa hoặc nguồn đáng tin cậy.','Chia sẻ ngay cho bạn bè.'], ans:1, why:'Đúng! AI có thể tạo ra thông tin sai nhưng diễn đạt rất thuyết phục. Hãy kiểm tra bằng nguồn đáng tin cậy.'},
+      {topic:'MỤC ĐÍCH', q:'Cách dùng AI nào giúp bạn học chủ động hơn?', opts:['Nhờ AI làm toàn bộ bài rồi nộp.','Nhờ AI giải thích phần chưa hiểu sau khi tự thử.','Dùng AI để khỏi cần đọc bài.'], ans:1, why:'Chính xác. Tự thử trước và dùng AI để làm rõ phần vướng mắc giúp bạn vẫn tham gia vào quá trình học.'},
+      {topic:'DỮ LIỆU CÁ NHÂN', q:'Một trang AI yêu cầu bạn nhập mật khẩu để “cá nhân hóa việc học”. Bạn nên làm gì?', opts:['Không cung cấp mật khẩu.','Nhập mật khẩu nếu trang có giao diện đẹp.','Dùng mật khẩu của bạn bè thay thế.'], ans:0, why:'Đúng. Mật khẩu và mã xác thực không phải thông tin cần chia sẻ với chatbot. Không gửi thông tin đăng nhập cho công cụ không cần thiết.'},
+      {topic:'PROMPT', q:'Prompt nào rõ ràng và có ích hơn khi học Toán?', opts:['Làm bài này đi.','Giải nhanh.','Giải thích bài Toán lớp 11 từng bước, nêu lý do chọn công thức và cho ví dụ tương tự.'], ans:2, why:'Chính xác. Prompt tốt nêu nhiệm vụ, bối cảnh, yêu cầu và mức độ giải thích mong muốn.'},
+      {topic:'TRUNG THỰC HỌC TẬP', q:'Bạn dùng AI gợi ý dàn ý, sau đó tự viết và kiểm tra lại. Đây là cách dùng như thế nào?', opts:['Có thể là cách hỗ trợ học tập phù hợp, tùy quy định của giáo viên.','Luôn luôn là gian lận.','Không cần ghi nhận việc dùng AI trong bất kỳ trường hợp nào.'], ans:0, why:'Đúng. AI có thể hỗ trợ lên ý tưởng, nhưng bạn cần tuân thủ yêu cầu của giáo viên và quy định của bài tập.'},
+      {topic:'AN TOÀN SỐ', q:'Bạn muốn nhờ AI chỉnh sửa một tài liệu có tên, số điện thoại và địa chỉ của bạn cùng lớp. Nên làm gì?', opts:['Tải nguyên tài liệu lên.','Xóa hoặc ẩn thông tin nhận diện và xin phép trước khi chia sẻ khi cần.','Đăng tài liệu công khai để AI dễ đọc.'], ans:1, why:'Chính xác. Hãy tôn trọng quyền riêng tư của người khác, loại bỏ dữ liệu nhận diện và chỉ chia sẻ khi có căn cứ, sự cho phép phù hợp.'}
+    ];
+    let quizIndex = 0, quizScore = 0, quizAnswered = false;
+    const quizBody = document.getElementById('quizBody');
+    const quizResult = document.getElementById('quizResult');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizNext = document.getElementById('quizNext');
+    const quizFeedback = document.getElementById('quizFeedback');
+    function renderQuestion() {
+      const item = questions[quizIndex]; quizAnswered = false;
+      document.getElementById('quizCount').textContent = `CÂU ${quizIndex + 1} / ${questions.length}`;
+      document.getElementById('quizProgress').style.width = `${(quizIndex / questions.length) * 100}%`;
+      document.getElementById('quizTopic').textContent = item.topic;
+      document.getElementById('quizQuestion').textContent = item.q;
+      document.getElementById('quizScore').textContent = `Điểm: ${quizScore}`;
+      quizFeedback.className = 'quiz-feedback'; quizFeedback.textContent = 'Chọn một phương án để xem giải thích.';
+      quizNext.disabled = true; quizNext.textContent = quizIndex === questions.length - 1 ? 'Xem kết quả →' : 'Tiếp theo →';
+      quizOptions.innerHTML = '';
+      item.opts.forEach((option, i) => {
+        const btn = document.createElement('button'); btn.className = 'quiz-option';
+        btn.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + i)}</span><span></span>`;
+        btn.querySelector('span:last-child').textContent = option;
+        btn.addEventListener('click', () => answerQuestion(i));
+        quizOptions.appendChild(btn);
+      });
+    }
+    function answerQuestion(selected) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = questions[quizIndex];
+      const buttons = [...quizOptions.querySelectorAll('button')];
+      buttons.forEach((button, i) => {
+        button.disabled = true;
+        if (i === item.ans) button.classList.add('correct');
+        if (i === selected && selected !== item.ans) button.classList.add('wrong');
+      });
+      const correct = selected === item.ans;
+      if (correct) quizScore++;
+      quizFeedback.textContent = `${correct ? '✓ Chính xác! ' : 'Chưa đúng. '}${item.why}`;
+      quizFeedback.classList.add(correct ? 'success' : 'error');
+      document.getElementById('quizScore').textContent = `Điểm: ${quizScore}`;
+      quizNext.disabled = false;
+      document.getElementById('quizProgress').style.width = `${((quizIndex + 1) / questions.length) * 100}%`;
+    }
+    quizNext.addEventListener('click', () => {
+      if (!quizAnswered) return;
+      if (quizIndex < questions.length - 1) { quizIndex++; renderQuestion(); }
+      else showResult();
+    });
+    function showResult() {
+      quizBody.style.display = 'none'; quizResult.classList.add('show');
+      document.getElementById('quizProgress').style.width = '100%';
+      document.getElementById('resultTitle').textContent = `Bạn đạt ${quizScore}/${questions.length} điểm!`;
+      let message = quizScore >= 5 ? 'Rất tốt! Bạn đã nắm được nhiều nguyên tắc quan trọng. Hãy tiếp tục hỏi rõ, kiểm chứng và bảo vệ dữ liệu.' : quizScore >= 3 ? 'Bạn đã có nền tảng tốt. Hãy xem lại những câu chưa đúng và áp dụng quy tắc 4 ĐÚNG trong lần dùng AI tiếp theo.' : 'Không sao! Mỗi lần kiểm chứng và tự suy nghĩ là một lần bạn học tốt hơn. Hãy xem lại nội dung 4 ĐÚNG rồi thử lại nhé.';
+      document.getElementById('resultText').textContent = message;
+    }
+    document.getElementById('quizRestart').addEventListener('click', () => {
+      quizIndex = 0; quizScore = 0; quizResult.classList.remove('show'); quizBody.style.display = 'block'; renderQuestion();
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>
